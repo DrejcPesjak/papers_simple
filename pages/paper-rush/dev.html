@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>scene still</title>
+<style>@font-face{font-family:DM Sans;src:url(dm-sans.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:Space Grotesk;src:url(space-grotesk.woff2) format("woff2");font-weight:400 700}
+html,body{margin:0;background:#000;color:#fff;font:14px "DM Sans",sans-serif}canvas{display:block;width:100vw;height:100vh}
+#cap{position:fixed;left:12px;bottom:8px;right:12px;font-size:15px;text-shadow:0 1px 4px #000}#cap b{color:#ff5a82;letter-spacing:.1em;font-size:11px;margin-right:8px}</style>
+<canvas id="c"></canvas><div id="cap"></div>
+<script src="papers.js"></script><script src="engine.js"></script><script src="actors.js"></script><script src="scenes/_load.js"></script>
+<script>
+/* dev.html?id=<paper id or index>&beat=<n>&k=<0..1>   renders one deterministic frame */
+const q=new URLSearchParams(location.search),id=q.get("id")||"0";
+const paper=RUSH_PAPERS.find(p=>p.id===id)||RUSH_PAPERS[+id];
+const run=()=>{const pl=new RUSH.Player(document.getElementById("c"));pl.still=true;pl.load(paper,{play:false});
+const s=pl.scene,b=s.beats[Math.min(+(q.get("beat")||0),s.beats.length-1)];pl.t=b.t0+b.dur*(+(q.get("k")??.9));pl.render();
+document.getElementById("cap").innerHTML="<b>"+b.kind.toUpperCase()+"</b>"+b.say+(s.error?" <span style=color:red>ERROR "+s.error.slice(0,300)+"</span>":"");document.title="ready";};
+RUSH.ready?RUSH.ready.then(()=>document.fonts.ready).then(run):document.fonts.ready.then(run);
+</script>

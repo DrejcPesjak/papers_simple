@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e13">
+  <meta name="description" content="256 interpretability papers from NeurIPS 2026, each as a 20-second film: the case, the experiment, the result, and where it stops.">
+  <title>Paper Rush • NeurIPS 2026</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="papers.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="scenes/_load.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="wordmark" data-action="feed" aria-label="Paper Rush home"><span class="brand-icon" data-icon="bolt"></span><span>paper<span class="brand-accent">rush</span><small>NEURIPS ’26</small></span></button>
+      <nav class="tabs" aria-label="Main navigation">
+        <button data-action="feed" class="selected"><span data-icon="layers"></span><span>Learn</span></button>
+        <button data-action="explore"><span data-icon="compass"></span><span>Explore</span></button>
+        <button data-action="saved"><span data-icon="heart"></span><span>Saved</span><span class="badge" id="saved-count" hidden></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="source" href="../../index.html#collection">← Paper Plain</a>
+        <button class="icon-text" data-action="help"><span data-icon="keyboard"></span>Shortcuts</button>
+        <a class="source" href="https://jalammar.github.io/neurips_2026/area-interpretability.html" target="_blank" rel="noopener">Collection source</a>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="feed-label"><span class="status-dot"></span><span id="view-label">INTERPRETABILITY FEED</span></div>
+        <span class="mobile-enclosure" aria-hidden="true">paper<span>rush</span></span>
+        <div class="top-actions"><button class="utility mobile-help" data-action="help" aria-label="Gestures and shortcuts"><span data-icon="help"></span></button><button class="utility" data-action="sound" aria-pressed="false" title="Sound cues" aria-label="Sound cues"><span data-icon="sound"></span><span>Sound</span></button><button class="utility" data-action="shuffle" title="Shuffle feed" aria-label="Shuffle feed"><span data-icon="shuffle"></span><span>Shuffle</span></button></div>
+      </header>
+      <section id="feed" aria-label="Paper feed">
+        <div class="stage">
+          <div class="deck">
+            <article id="paper-card" class="paper-card" aria-label="Current paper">
+              <div class="film-head">
+                <h1 id="hook" aria-live="polite"></h1>
+                <figure class="map" id="map" aria-label="Where in the model this paper looks"></figure>
+              </div>
+              <div class="screen">
+              <div class="cinema" id="cinema">
+                <canvas id="film" aria-hidden="true"></canvas>
+                <div class="card-top"><span id="topic" class="topic"></span><span id="position" class="position"></span></div>
+                <span class="credit" id="credit"></span>
+                <button class="playstate" data-action="playpause" aria-label="Pause film"><span data-icon="pause"></span></button>
+                <div class="beats" id="beats" role="group" aria-label="Film beats"></div>
+              </div>
+              <div class="film-text">
+                <div class="caption"><span id="beat-kind" class="beat-kind"></span><p id="beat-say" aria-live="polite"></p></div>
+              </div>
+              <aside class="explain" id="explain" aria-label="What you are looking at">
+                <section class="ex-plain"><h2>The paper in plain words</h2><p id="ex-plain"></p></section>
+                <section class="ex-now"><h2>Now on screen<span id="ex-beat"></span></h2><p id="ex-now" aria-live="polite"></p><p class="try" id="try" hidden><b>Try this week</b><span id="try-text"></span><em id="try-cost"></em></p><dl id="ex-parts"></dl></section>
+                <section class="ex-asks" id="ex-asks-box"><h2>You might ask</h2><dl id="ex-asks"></dl></section>
+                <p class="ex-gaps" id="ex-gaps" hidden></p>
+              </aside>
+              </div>
+              <div id="swipe-marker" class="swipe-marker" aria-hidden="true"></div>
+              <div id="progress" class="progress"></div>
+            </article>
+          </div>
+          <div class="rail" aria-label="Paper actions">
+            <button data-action="previous" title="Previous paper"><span data-icon="up"></span><small>Back</small></button>
+            <button data-action="skip" title="Next paper"><span data-icon="next"></span><small>Next</small></button>
+            <button data-action="details" title="Paper details"><span data-icon="scan"></span><small>Details</small></button>
+            <button data-action="match" class="match" aria-pressed="false" title="Save and advance"><span data-icon="heart"></span><small>Save</small></button>
+          </div>
+        </div>
+        <div class="feed-footer"><span id="feed-scope"></span><span class="hint"><span data-icon="mouse"></span><span class="desktop-hint">Scroll for the next film</span><span class="mobile-hint">Swipe up for the next film</span></span></div>
+      </section>
+      <section id="catalog" aria-label="Paper catalog" hidden>
+        <div class="catalog-header"><h1 id="catalog-title"></h1><p id="catalog-description"></p></div>
+        <div id="catalog-controls">
+          <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search papers, authors, or ideas" autocomplete="off"></label>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div id="results" class="results"></div>
+        <p class="catalog-source" id="catalog-source"><a href="https://jalammar.github.io/neurips_2026/area-interpretability.html" target="_blank" rel="noopener">Paper collection by Jay Alammar</a></p>
+      </section>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-hook"><div class="dialog-layout">
+    <div class="dialog-top"><span id="detail-topic" class="topic"></span><button class="icon-only" data-action="close" aria-label="Close paper details"><span data-icon="x"></span></button></div>
+    <div class="dialog-body">
+      <h2 id="detail-hook"></h2>
+      <p class="paper-title" id="detail-title"></p>
+      <p class="authors" id="authors"></p>
+      <section class="story-section"><h3>The experiment</h3><p id="method"></p></section>
+      <section class="story-section"><h3>What came out</h3><p id="result"></p></section>
+      <details class="abstract"><summary>Original abstract</summary><p id="abstract-copy"></p></details>
+      <section class="story-section" id="detail-limit"><h3>Where it stops</h3><p id="limit"></p></section>
+      <section class="story-section" id="detail-question"><h3>Try this week</h3><p id="question"></p></section>
+    </div>
+    <div class="dialog-actions"><a id="paper-link" class="reveal" href="#" target="_blank" rel="noopener"><span data-icon="book"></span>Read the paper</a><button class="subtle" data-action="toggle-save"><span data-icon="heart"></span><span id="detail-save-label">Save</span></button></div>
+  </div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-layout">
+    <div class="dialog-top"><h2 id="help-title">Shortcuts</h2><button class="icon-only" data-action="close" aria-label="Close shortcuts"><span data-icon="x"></span></button></div>
+    <dl class="shortcuts">
+      <div><dt>Play or pause the film</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Next beat, previous beat</dt><dd><kbd>F</kbd><kbd>D</kbd></dd></div>
+      <div><dt>Jump to a beat</dt><dd><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></dd></div>
+      <div><dt>Next paper</dt><dd><kbd>↓</kbd><kbd>←</kbd></dd></div>
+      <div><dt>Previous paper</dt><dd><kbd>↑</kbd></dd></div>
+      <div><dt>Save and advance</dt><dd><kbd>→</kbd></dd></div>
+      <div><dt>Paper details</dt><dd><kbd>Enter</kbd></dd></div>
+    </dl>
+    <p class="gesture-help">Each film has four beats: the case, the experiment, the result, and where it stops. Tap a beat to jump to it. On touchscreens, swipe up or down to browse, left to advance, or right to save.</p>
+  </div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
